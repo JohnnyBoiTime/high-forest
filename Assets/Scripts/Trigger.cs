@@ -20,7 +20,7 @@ public class Trigger : MonoBehaviour
         Keyboard.current != null &&
         Keyboard.current.eKey.wasPressedThisFrame)
     {
-        Debug.Log("Playing audio");
+     //   Debug.Log("Playing audio");
         audioSource.Play();
     }
     
@@ -33,7 +33,7 @@ public class Trigger : MonoBehaviour
 
     if (other.CompareTag("Player"))
     {
-        Debug.Log("Touching player");
+      //  Debug.Log("Touching player");
         PlayerInRange = true;
     }
     }
