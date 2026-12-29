@@ -9,6 +9,7 @@ public class OnScreenText : MonoBehaviour
 
     public Text uiText;
     public bool fWasPressed;
+    public InputActionReference lookAround;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,6 +35,34 @@ public class OnScreenText : MonoBehaviour
             {
                 uiText.text = string.Empty;
                 fWasPressed = true;
+            }
+        }
+
+         if (Keyboard.current != null &&
+            Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            // Player input while game is paused.
+            if (Time.timeScale == 0f)
+            {
+
+                if (Keyboard.current.qKey.wasPressedThisFrame)
+                {
+                    Application.Quit();
+                }
+
+                Time.timeScale = 1f;
+                lookAround.action.Enable();
+                Cursor.lockState = CursorLockMode.Locked;
+                uiText.text = string.Empty;
+            }
+
+            // Player paused the game, showing the paused text.
+            else
+            {
+                Time.timeScale = 0f;
+                uiText.text = "Game Paused! Press Esc again to unpause or press Q to quit.";
+                lookAround.action.Disable();
+                Cursor.lockState = CursorLockMode.None;
             }
         }
     }

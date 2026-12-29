@@ -25,6 +25,15 @@ public partial class FirstPersonPlayerInputsSystem : SystemBase
 #if ENABLE_INPUT_SYSTEM
         foreach (var (playerInputs, player) in SystemAPI.Query<RefRW<FirstPersonPlayerInputs>, RefRO<FirstPersonPlayer>>())
         {
+            // Player paused the game, so they shouldn't
+            // be able to move
+            if (UnityEngine.Time.timeScale == 0)
+            {
+                playerInputs.ValueRW.MoveInput = float2.zero;
+                playerInputs.ValueRW.LookInput = float2.zero;
+                continue;
+            }
+
             playerInputs.ValueRW.MoveInput = new float2
             {
                 x = (Keyboard.current.dKey.isPressed ? 1f : 0f) + (Keyboard.current.aKey.isPressed ? -1f : 0f),
