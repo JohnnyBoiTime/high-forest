@@ -37,12 +37,15 @@ public class PlayerItemInteraction : MonoBehaviour
     lookingAtObject = hit.collider.GetComponentInParent<PlayerItemInteraction>() == this;
 
         }
-        interactionPromptE.SetActive(lookingAtObject);
+
+
 
         if (lookingAtObject)
         {
             if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
             {
+            interactionPromptE.SetActive(lookingAtObject);
+
                 Destroy(gameObject);
             }
         }
