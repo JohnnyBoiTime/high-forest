@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Events;
 
 // Applied to objects the player can pick up.
 public class PlayerItemInteraction : MonoBehaviour
@@ -8,6 +9,7 @@ public class PlayerItemInteraction : MonoBehaviour
     public GameObject interactionPromptE;
     public float distancetoInteract = 3f;
     private Camera playerCamera;
+    public UnityEvent onInteractE;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,14 +40,19 @@ public class PlayerItemInteraction : MonoBehaviour
 
         }
 
+        interactionPromptE.SetActive(lookingAtObject);
 
 
         if (lookingAtObject)
         {
-            if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-            {
+
             interactionPromptE.SetActive(lookingAtObject);
 
+            if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+            {
+
+                onInteractE.Invoke();
+            
                 Destroy(gameObject);
             }
         }
