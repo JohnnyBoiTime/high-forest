@@ -7,12 +7,24 @@ public class ObjectiveManager : MonoBehaviour
     
     // Objects and current text for objective.
     public Objective[] objectives;
-    public TMP_Text objectiveText;
     public int currentObjective = 0;
+
+    // So we can update the UI with the current objectives text.
+    public string GetObjectiveText
+    {
+        get
+        {
+            if (currentObjective < objectives.Length)
+            {
+                return objectives[currentObjective].description;
+            }
+
+            return string.Empty;
+        }
+    }
 
     void Start()
     {
-        
     }
 
     public void CompleteCurrentObjective(int objectiveIndex)
@@ -30,10 +42,7 @@ public class ObjectiveManager : MonoBehaviour
         currentObjective++;
         objective.onComplete.Invoke();
 
-        if (currentObjective < objectives.Length)
-        {
-            objectiveText.text = objectives[currentObjective].description;
-        }
+
     }
 
 

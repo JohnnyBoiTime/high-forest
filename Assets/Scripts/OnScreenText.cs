@@ -11,12 +11,12 @@ public class OnScreenText : MonoBehaviour
     public bool fWasPressed;
     public InputActionReference lookAround;
 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         skybox = RenderSettings.skybox;
         uiText = GetComponent<Text>();
-        uiText.text = string.Empty;
     }
 
     // Update is called once per frame
